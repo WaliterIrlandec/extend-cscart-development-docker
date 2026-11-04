@@ -58,7 +58,7 @@ stop:
 
 # mysql connect
 mysql:
-	mysql -u root -p${MYSQL_ROOT_PASSWORD} -h $(MYSQL_HOST)
+	if command -v mysql >/dev/null; then mysql -u root -p${MYSQL_ROOT_PASSWORD} -h $(MYSQL_HOST); else docker exec -it $(MYSQL_HOST) mysql -u root -p${MYSQL_ROOT_PASSWORD}; fi
 
 db:
 	make mysql

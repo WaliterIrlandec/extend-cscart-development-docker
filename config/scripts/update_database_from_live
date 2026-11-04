@@ -7,6 +7,11 @@ MYSQL_REMOTE_HOST="${CONTAINER_PREFIX}-mysql"
 MYSQL_USER="${MYSQL_USER:-root}"
 export MYSQL_PWD=$MYSQL_ROOT_PASSWORD
 MYSQL="$(which mysql)"
+MYSQLADMIN=mysqladmin
+if [ -z "$MYSQL" ]; then
+	MYSQL="docker exec -i -e MYSQL_PWD $MYSQL_REMOTE_HOST mysql"
+	MYSQLADMIN="docker exec -e MYSQL_PWD $MYSQL_REMOTE_HOST mysqladmin"
+fi
 SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
 folder="$SCRIPT_DIR/../../bck/from_live"
 
@@ -296,7 +301,7 @@ fi
 
 if [ "$RESTORE" = true ]; then
 log "$CYAN"  "[RESTORE]"
-mysqladmin -u $MYSQL_USER -h $MYSQL_REMOTE_HOST status &>/dev/null
+$MYSQLADMIN -u $MYSQL_USER -h $MYSQL_REMOTE_HOST status &>/dev/null
 if [ ! $? -eq 0 ]; then
 	log "$RED" "MySQL server not available"
 	exit 1;
