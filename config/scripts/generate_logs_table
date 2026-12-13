@@ -5,7 +5,7 @@ MyPASS="root"
 MyHOST="localhost"
 MyDB="cscart"
 
-MYSQL="$(which mysql)"
+source "$(dirname "$0")/mysql_cmd"
 
 while [ -n "$1" ]
 do

@@ -6,12 +6,7 @@ source .env
 MYSQL_REMOTE_HOST="${CONTAINER_PREFIX}-mysql"
 MYSQL_USER="${MYSQL_USER:-root}"
 export MYSQL_PWD=$MYSQL_ROOT_PASSWORD
-MYSQL="$(which mysql)"
-MYSQLADMIN=mysqladmin
-if [ -z "$MYSQL" ]; then
-	MYSQL="docker exec -i -e MYSQL_PWD $MYSQL_REMOTE_HOST mysql"
-	MYSQLADMIN="docker exec -e MYSQL_PWD $MYSQL_REMOTE_HOST mysqladmin"
-fi
+source "$(dirname "${BASH_SOURCE[0]}")/mysql_cmd"
 SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
 folder="$SCRIPT_DIR/../../bck/from_live"
 

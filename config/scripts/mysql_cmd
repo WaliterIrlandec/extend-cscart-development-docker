@@ -1,0 +1,13 @@
+#!/bin/bash
+
+source .env
+
+MYSQL_CONTAINER="${CONTAINER_PREFIX}-mysql"
+
+if [ -n "$(docker ps -q -f "name=^${MYSQL_CONTAINER}$" 2>/dev/null)" ]; then
+	MYSQL="docker exec -i -e MYSQL_PWD $MYSQL_CONTAINER mysql"
+	MYSQLADMIN="docker exec -e MYSQL_PWD $MYSQL_CONTAINER mysqladmin"
+else
+	MYSQL="$(which mysql)"
+	MYSQLADMIN=mysqladmin
+fi

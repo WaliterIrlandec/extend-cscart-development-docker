@@ -156,3 +156,6 @@
   make
   [+] second style to use mysql restore: make mr %file from ./bck/ name%
 
+1.3.16
+  [+] docker|local mysql select in the separate file
+
