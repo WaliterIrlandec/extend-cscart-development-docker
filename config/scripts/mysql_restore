@@ -30,6 +30,10 @@ esac
 shift
 done
 
+if [ -z "$MYSQL" ]; then
+	MYSQL="docker exec -i $MyHOST mysql"
+fi
+
 # check exist DB
 if [[ $CHECK ]];
 then

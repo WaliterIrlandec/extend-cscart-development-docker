@@ -74,6 +74,14 @@ bash:
 	make nginx;
 
 # mysql restore
+ifeq (mr,$(firstword $(MAKECMDGOALS)))
+  MR_ARG := $(word 2,$(MAKECMDGOALS))
+  ifneq ($(MR_ARG),)
+    file := $(MR_ARG)
+    $(eval $(MR_ARG):;@:)
+  endif
+endif
+
 mr:
 	./config/scripts/mysql_restore --root_pass ${MYSQL_ROOT_PASSWORD} --remote_host $(MYSQL_HOST) --db_name $(MYSQL_DB) --file_name $(file)
 
